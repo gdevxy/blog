@@ -1,7 +1,6 @@
 package com.gdevxy.blog.service.cookie;
 
 import com.gdevxy.blog.service.hmac.HmacService;
-import io.vertx.core.Vertx;
 import io.vertx.core.http.Cookie;
 import io.vertx.core.http.CookieSameSite;
 import io.vertx.ext.web.RoutingContext;
@@ -17,6 +16,7 @@ import java.util.UUID;
 public class SessionService {
 
 	public static final String SESSION_COOKIE_NAME = "gdevxy-session";
+	public static final String SESSION_USER_ID = "gdevxy-session-user-id";
 
 	private final HmacService hmacService;
 	private final Instance<RoutingContext> rci;
@@ -38,9 +38,7 @@ public class SessionService {
 	public Optional<String> requestUserId() {
 
 		return Optional.ofNullable(rci.get())
-				.map(RoutingContext::vertx)
-				.map(Vertx::getOrCreateContext)
-				.map(c -> c.getLocal(SessionService.SESSION_COOKIE_NAME));
+				.map(routingContext -> routingContext.get(SESSION_USER_ID));
 	}
 
 	public String extractUserId(Cookie cookie) {

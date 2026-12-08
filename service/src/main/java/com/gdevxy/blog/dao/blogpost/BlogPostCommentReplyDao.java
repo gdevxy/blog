@@ -6,7 +6,7 @@ import com.gdevxy.blog.dao.DaoSupport;
 import com.gdevxy.blog.dao.blogpost.model.BlogPostCommentReplyEntity;
 import io.smallrye.mutiny.Multi;
 import io.smallrye.mutiny.Uni;
-import io.vertx.mutiny.pgclient.PgPool;
+import io.vertx.mutiny.sqlclient.Pool;
 import io.vertx.mutiny.sqlclient.Row;
 import io.vertx.mutiny.sqlclient.RowSet;
 import io.vertx.mutiny.sqlclient.Tuple;
@@ -16,7 +16,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class BlogPostCommentReplyDao extends DaoSupport {
 
-	private final PgPool sql;
+	private final Pool sql;
 
 	public Multi<BlogPostCommentReplyEntity> find(Integer blogPostCommentId) {
 

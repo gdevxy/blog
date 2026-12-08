@@ -57,27 +57,6 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
-/* Light theme - via data-theme attribute OR system preference */
-:root[data-theme="light"],
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    /* Light theme */
-    --bg-primary: #f8f7ff;
-    --bg-secondary: #ffffff;
-    --bg-tertiary: #f3f0ff;
-    --text-primary: #1a1a2e;
-    --text-secondary: rgba(26, 26, 46, 0.7);
-    --text-tertiary: rgba(26, 26, 46, 0.5);
-    --accent-primary: #a855f7;
-    --accent-secondary: #ec4899;
-    --accent-light: #d946ef;
-    --border-color: rgba(168, 85, 247, 0.15);
-
-    color: var(--text-primary);
-    background-color: var(--bg-primary);
-  }
-}
-
 :root[data-theme="light"] {
   /* Light theme */
   --bg-primary: #f8f7ff;

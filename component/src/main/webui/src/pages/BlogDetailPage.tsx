@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import {useParams, Link} from 'react-router-dom';
+import {useParams, Link} from 'react-router';
 import {usePreviewToken} from '@hooks';
 import {format} from 'date-fns';
 import {useBlogPost} from '@hooks';

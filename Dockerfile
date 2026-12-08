@@ -11,6 +11,7 @@ WORKDIR /build
 COPY --chown=quarkus:quarkus mvnw /build/mvnw
 COPY --chown=quarkus:quarkus .mvn /build/.mvn
 COPY --chown=quarkus:quarkus pom.xml /build/
+COPY --chown=quarkus:quarkus lombok.config /build/
 COPY --chown=quarkus:quarkus model/pom.xml /build/model/
 COPY --chown=quarkus:quarkus client/pom.xml /build/client/
 COPY --chown=quarkus:quarkus service/pom.xml /build/service/

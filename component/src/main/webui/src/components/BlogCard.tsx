@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { Card } from 'react-bootstrap';
 import { format } from 'date-fns';
 import { BlogPost } from '@types/api';

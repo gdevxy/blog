@@ -1,5 +1,5 @@
 import React, {useRef, useState} from 'react';
-import {Link} from 'react-router-dom';
+import {Link} from 'react-router';
 import {Spinner} from 'react-bootstrap';
 import {useBlogPosts, usePreviewToken} from '@hooks';
 import BlogCard from '@components/BlogCard';

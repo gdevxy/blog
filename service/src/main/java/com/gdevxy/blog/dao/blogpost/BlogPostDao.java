@@ -5,7 +5,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import com.gdevxy.blog.dao.DaoSupport;
 import com.gdevxy.blog.dao.blogpost.model.BlogPostEntity;
 import io.smallrye.mutiny.Uni;
-import io.vertx.mutiny.pgclient.PgPool;
+import io.vertx.mutiny.sqlclient.Pool;
 import io.vertx.mutiny.sqlclient.Row;
 import io.vertx.mutiny.sqlclient.Tuple;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 public class BlogPostDao extends DaoSupport {
 
-	private final PgPool sql;
+	private final Pool sql;
 
 	public Uni<BlogPostEntity> findByKey(String key) {
 
