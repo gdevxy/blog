@@ -22,9 +22,7 @@ public class SessionRouteFilter {
 			ctx.response().addCookie(cookie);
 		}
 
-		ctx.vertx()
-			.getOrCreateContext()
-			.putLocal(SessionService.SESSION_COOKIE_NAME, sessionCookieService.extractUserId(cookie));
+		ctx.put(SessionService.SESSION_USER_ID, sessionCookieService.extractUserId(cookie));
 
 		ctx.next();
 	}

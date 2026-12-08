@@ -31,9 +31,9 @@ jobs:
       - name: Node.js set up
         uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '26'
           cache: 'npm'
-          cache-dependency-path: 'frontend/package-lock.json'
+          cache-dependency-path: 'component/src/main/webui/package-lock.json'
 
       - name: Certify native
         run: |

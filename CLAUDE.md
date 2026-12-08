@@ -9,7 +9,7 @@ This is a cloud-native Java blog application built on **Quarkus** with a headles
 **Tech Stack:**
 - Language: Java 25
 - Framework: Quarkus (cloud-native, containerized)
-- Frontend: React 18 (SPA), Bootstrap 5, TypeScript, Vite
+- Frontend: React 19 (SPA), Bootstrap 5, TypeScript, Vite
 - Frontend Dependencies: React Router, Axios, date-fns, highlight.js
 - Database: PostgreSQL (Aiven Cloud)
 - CMS: Contentful (GraphQL API)
@@ -156,7 +156,7 @@ Run these commands from `component/src/main/webui/` directory (after adding .qui
 ### Frontend Architecture
 
 **Key Frontend Technologies:**
-- **React 18**: UI library
+- **React 19**: UI library
 - **Vite**: Fast bundler and dev server
 - **TypeScript**: Static typing for React components
 - **React Router**: Client-side routing (pages: HomePage, BlogListPage, BlogDetailPage, AboutPage)
@@ -381,7 +381,7 @@ Located in `component/src/main/webui/src/`:
   - Supports system preference detection and manual `data-theme` attribute
 
 **Frontend Dependencies:**
-- **React 18** - UI library
+- **React 19** - UI library
 - **React Router** - Client-side routing
 - **React Bootstrap** - Bootstrap 5 components as React components (Card, Navbar, Pagination, Alert, Spinner, Row, Col, Container)
 - **Bootstrap 5** - CSS framework (imported in `main.tsx` before custom CSS)

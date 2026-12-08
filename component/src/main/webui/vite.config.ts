@@ -8,12 +8,12 @@ export default defineConfig({
 	plugins: [react()],
 	resolve: {
 		alias: {
-			'@': path.resolve(__dirname, './src'),
-			'@components': path.resolve(__dirname, './src/components'),
-			'@hooks': path.resolve(__dirname, './src/hooks'),
-			'@services': path.resolve(__dirname, './src/services'),
-			'@types': path.resolve(__dirname, './src/types'),
-			'@pages': path.resolve(__dirname, './src/pages'),
+			'@': path.resolve(import.meta.dirname, './src'),
+			'@components': path.resolve(import.meta.dirname, './src/components'),
+			'@hooks': path.resolve(import.meta.dirname, './src/hooks'),
+			'@services': path.resolve(import.meta.dirname, './src/services'),
+			'@types': path.resolve(import.meta.dirname, './src/types'),
+			'@pages': path.resolve(import.meta.dirname, './src/pages'),
 		},
 	},
 	server: {
@@ -30,10 +30,15 @@ export default defineConfig({
 	build: {
 		outDir: 'dist',
 		sourcemap: false,
-		rollupOptions: {
+		rolldownOptions: {
 			output: {
-				manualChunks: {
-					vendor: ['react', 'react-dom', 'react-router-dom', 'axios'],
+				codeSplitting: {
+					groups: [
+						{
+							name: 'vendor',
+							test: /node_modules[\\/](react|react-dom|react-router|axios)[\\/]/,
+						},
+					],
 				},
 			},
 		},
