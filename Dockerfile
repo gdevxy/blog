@@ -8,6 +8,9 @@ FROM quay.io/quarkus/ubi-quarkus-mandrel-builder-image:jdk-25 AS build
 USER root
 WORKDIR /build
 
+RUN microdnf install -y libatomic \
+    && microdnf clean all
+
 COPY --chown=quarkus:quarkus mvnw /build/mvnw
 COPY --chown=quarkus:quarkus .mvn /build/.mvn
 COPY --chown=quarkus:quarkus pom.xml /build/
